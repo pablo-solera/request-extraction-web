@@ -4,6 +4,7 @@ import {
   createSessionToken,
   sessionCookieOptions,
   shouldRenewSession,
+  shouldUseSecureCookie,
   verifySessionToken,
 } from "@/lib/auth/token";
 
@@ -30,7 +31,8 @@ export function proxy(request: NextRequest) {
     `script-src 'self' 'nonce-${nonce}' 'strict-dynamic'${isDevelopment ? " 'unsafe-eval'" : ""}`,
     // A nonce makes browsers ignore 'unsafe-inline', which would block the Next dev overlay styles.
     isDevelopment ? "style-src 'self' 'unsafe-inline'" : `style-src 'self' 'nonce-${nonce}'`,
-    ...(isDevelopment ? [] : ["upgrade-insecure-requests"]),
+    // A deployment served over plain HTTP (SESSION_COOKIE_SECURE=false) cannot answer the https:// requests this would force.
+    ...(isDevelopment || !shouldUseSecureCookie() ? [] : ["upgrade-insecure-requests"]),
   ].join("; ");
 
   const requestHeaders = new Headers(request.headers);
