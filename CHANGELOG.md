@@ -6,6 +6,12 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 ## [Unreleased]
 
+## [2.0.1] - 2026-12-01
+
+### Fixed
+
+- **auth**: do not ask the browser to upgrade every request to HTTPS when `SESSION_COOKIE_SECURE=false`, so a site served over plain HTTP loads its CSS and scripts.
+
 ## [2.0.0] - 2026-11-25
 
 ### ⚠ Breaking Changes
@@ -102,5 +108,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/) and 
 
 - **db**: move the shared extraction fields to `extraction_requests`.
 
-[Unreleased]: https://github.com/pablo-solera/request-extraction-web/compare/v1.0.0...HEAD
+[Unreleased]: https://github.com/pablo-solera/request-extraction-web/compare/v2.0.1...HEAD
+[2.0.1]: https://github.com/pablo-solera/request-extraction-web/compare/v2.0.0...v2.0.1
+[2.0.0]: https://github.com/pablo-solera/request-extraction-web/compare/v1.0.0...v2.0.0
 [1.0.0]: https://github.com/pablo-solera/request-extraction-web/releases/tag/v1.0.0
