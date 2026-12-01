@@ -29,6 +29,17 @@ describe("proxy", () => {
     expect(styleSrc).not.toContain("nonce-");
   });
 
+  it("upgrades insecure requests in production unless the deployment is plain HTTP", () => {
+    vi.stubEnv("NODE_ENV", "production");
+    const policyOf = () => proxy(new NextRequest("http://localhost/login")).headers.get("Content-Security-Policy") ?? "";
+    vi.stubEnv("SESSION_COOKIE_SECURE", "");
+    expect(policyOf()).toContain("upgrade-insecure-requests");
+    vi.stubEnv("SESSION_COOKIE_SECURE", "true");
+    expect(policyOf()).toContain("upgrade-insecure-requests");
+    vi.stubEnv("SESSION_COOKIE_SECURE", "false");
+    expect(policyOf()).not.toContain("upgrade-insecure-requests");
+  });
+
   it("keeps style-src nonce-only in production", () => {
     vi.stubEnv("NODE_ENV", "production");
     const policy = proxy(new NextRequest("http://localhost/login")).headers.get("Content-Security-Policy") ?? "";
