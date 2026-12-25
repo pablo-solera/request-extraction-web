@@ -1,10 +1,10 @@
-FROM oven/bun:1.4.5 AS deps
+FROM oven/bun:1.5.0 AS deps
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY package.json bun.lock ./
 RUN bun install --frozen-lockfile
 
-FROM oven/bun:1.4.5 AS builder
+FROM oven/bun:1.5.0 AS builder
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
@@ -13,7 +13,7 @@ RUN bun run build
 
 # One-shot image that sets the database up on a deployment (`bun run db:deploy`): it applies the migrations and creates the
 # users of the test accounts, if enabled. The standalone runtime has neither drizzle-kit nor the sources.
-FROM oven/bun:1.4.5 AS migrate
+FROM oven/bun:1.5.0 AS migrate
 WORKDIR /app
 ENV NEXT_TELEMETRY_DISABLED=1
 COPY --from=deps /app/node_modules ./node_modules
